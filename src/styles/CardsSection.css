@@ -1,0 +1,171 @@
+.cards-section {
+    padding: 80px 20px;
+    background-color: var(--color-white);
+}
+
+.cards-section .container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.cards-section h2 {
+    text-align: center;
+    font-size: 40px;
+    color: var(--color-primary);
+    margin-bottom: 60px;
+    font-weight: 700;
+}
+
+.cards-section h2 span {
+    color: var(--color-secondary);
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+}
+
+.card {
+    background-color: var(--color-white);
+    border-radius: 16px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: var(--shadow-light);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    border: 1px solid var(--color-border);
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-medium);
+}
+
+.card-icon {
+    font-size: 48px;
+    line-height: 1;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card-icon-img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.card h3 {
+    color: var(--color-primary);
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.card p {
+    color: var(--color-text-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+    flex-grow: 1;
+}
+
+.btn-card {
+    background-color: transparent;
+    color: var(--color-secondary);
+    border: 2px solid var(--color-secondary);
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    margin-top: 8px;
+}
+
+.btn-card:hover {
+    background-color: var(--color-secondary);
+    color: var(--color-white);
+    transform: translateX(4px);
+}
+
+/* Responsividade Tablet */
+@media (max-width: 1024px) {
+    .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+    }
+
+    .cards-section h2 {
+        font-size: 32px;
+        margin-bottom: 48px;
+    }
+}
+
+/* Responsividade Mobile */
+@media (max-width: 768px) {
+    .cards-section {
+        padding: 60px 16px;
+    }
+
+    .cards-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .cards-section h2 {
+        font-size: 24px;
+        margin-bottom: 40px;
+    }
+
+    .card {
+        padding: 24px;
+    }
+
+    .card-icon {
+        font-size: 40px;
+    }
+
+    .card h3 {
+        font-size: 18px;
+    }
+
+    .card p {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 480px) {
+    .cards-section {
+        padding: 40px 12px;
+    }
+
+    .cards-section h2 {
+        font-size: 20px;
+        margin-bottom: 30px;
+    }
+
+    .card {
+        padding: 20px;
+        gap: 12px;
+    }
+
+    .card-icon {
+        font-size: 36px;
+        height: 50px;
+    }
+
+    .card h3 {
+        font-size: 16px;
+    }
+
+    .card p {
+        font-size: 12px;
+    }
+
+    .btn-card {
+        padding: 8px 16px;
+        font-size: 12px;
+    }
+}

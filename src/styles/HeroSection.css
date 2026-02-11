@@ -1,0 +1,147 @@
+.hero {
+    background: linear-gradient(135deg, #f5ecfb 0%, #e8f2ed 100%);
+    padding: 80px 20px;
+    min-height: calc(100vh - 70px);
+    display: flex;
+    align-items: center;
+}
+
+.hero-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    width: 100%;
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.hero-content h1 {
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--color-primary);
+    line-height: 1.2;
+}
+
+.hero-subtitle {
+    font-size: 18px;
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+}
+
+.btn-primary {
+    align-self: flex-start;
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    padding: 14px 32px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-light);
+}
+
+.btn-primary:hover {
+    background-color: #6d4470;
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-medium);
+}
+
+.btn-primary:active {
+    transform: translateY(-1px);
+}
+
+.hero-image {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 440px;
+}
+
+.hero-bg {
+    width: 440px;
+    height: 440px;
+    filter: drop-shadow(0 10px 20px rgba(139, 90, 142, 0.1));
+}
+
+.hero-person {
+    position: absolute;
+    width: 400px;
+    max-width: 90%;
+    height: auto;
+    bottom: 0px;
+    left: 50%;
+    transform: translateX(-50%);
+    filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.12));
+}
+
+/* Responsividade Tablet */
+@media (max-width: 768px) {
+    .hero {
+        padding: 60px 20px;
+        min-height: auto;
+    }
+
+    .hero-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .hero-content h1 {
+        font-size: 36px;
+    }
+
+    .hero-subtitle {
+        font-size: 16px;
+    }
+
+    .hero-bg {
+        width: 340px;
+        height: 340px;
+    }
+
+    .hero-person {
+        width: 300px;
+    }
+}
+
+/* Responsividade Mobile */
+@media (max-width: 480px) {
+    .hero {
+        padding: 40px 16px;
+    }
+
+    .hero-container {
+        gap: 30px;
+    }
+
+    .hero-content h1 {
+        font-size: 28px;
+    }
+
+    .hero-subtitle {
+        font-size: 14px;
+    }
+
+    .btn-primary {
+        padding: 12px 24px;
+        font-size: 14px;
+    }
+
+    .hero-bg {
+        width: 300px;
+        height: 300px;
+    }
+
+    .hero-person {
+        width: 280px;
+        bottom: 70px;
+    }
+}

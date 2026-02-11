@@ -1,0 +1,273 @@
+.header {
+    background-color: var(--color-white);
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid var(--color-border);
+    transition: box-shadow 0.8s ease;
+}
+
+.header.scrolled {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    height: 70px;
+}
+
+/* Logo */
+.logo {
+    flex-shrink: 0;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.logo:hover {
+    transform: scale(1.05);
+    background-color: rgba(139, 90, 142, 0.05);
+}
+
+.logo:active {
+    transform: scale(0.98);
+}
+
+.logo-img {
+    height: 75px;
+    width: auto;
+    display: block;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
+}
+
+/* Menu Desktop */
+.nav-desktop {
+    display: flex;
+    gap: 50px;
+    flex: 1;
+    justify-content: center;
+}
+
+.nav-desktop ul {
+    display: flex;
+    gap: 50px;
+    list-style: none;
+}
+
+.nav-desktop a {
+    color: #0e0d0d;
+    font-weight: 600;
+    font-size: 18px;
+    position: relative;
+    transition: all 0.3s ease;
+    padding: 8px 12px;
+    display: inline-block;
+    letter-spacing: 0.3px;
+}
+
+.nav-desktop a::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background-color: var(--color-secondary);
+    transition: width 0.3s ease;
+    border-radius: 2px;
+}
+
+.nav-desktop a:hover {
+    color: var(--color-secondary);
+    font-weight: 700;
+}
+
+.nav-desktop a:hover::after {
+    width: 100%;
+}
+
+/* Botão Hotmart Desktop */
+.btn-hotmart-desktop {
+    background-color: var(--color-secondary);
+    color: var(--color-white);
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    white-space: nowrap;
+    margin-left: 20px;
+}
+
+.btn-hotmart-desktop:hover {
+    background-color: #4da896;
+    transform: translateY(-2px);
+}
+
+.btn-hotmart-desktop:active {
+    transform: translateY(0);
+}
+
+/* Botão Hambúrguer */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    background: transparent;
+    cursor: pointer;
+    padding: 8px;
+    margin-left: auto;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background-color: var(--color-text-primary);
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+/* Menu Mobile */
+.nav-mobile {
+    display: none;
+}
+
+.nav-mobile ul {
+    list-style: none;
+    padding: 20px;
+    background-color: var(--color-white);
+    border-top: 1px solid var(--color-border);
+}
+
+.nav-mobile a {
+    display: block;
+    padding: 12px 0;
+    color: #0e0d0d;
+    font-weight: 600;
+    font-size: 17px;
+    border-bottom: 1px solid var(--color-border);
+    transition: all 0.3s ease;
+}
+
+.nav-mobile a:hover {
+    color: var(--color-secondary);
+    padding-left: 8px;
+}
+
+.btn-hotmart-mobile {
+    width: 100%;
+    background-color: var(--color-secondary);
+    color: var(--color-white);
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    margin-top: 16px;
+    transition: background-color 0.3s ease;
+}
+
+.btn-hotmart-mobile:hover {
+    background-color: #4da896;
+}
+
+/* Responsividade Tablet */
+@media (max-width: 768px) {
+    .header-container {
+        height: 60px;
+        padding: 0 16px;
+        position: relative;
+        justify-content: center;
+    }
+
+    .logo {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .hamburger {
+        position: absolute;
+        right: 16px;
+    }
+
+    .nav-desktop {
+        display: none;
+    }
+
+    .btn-hotmart-desktop {
+        display: none;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+
+    .nav-mobile {
+        display: block;
+    }
+
+    .logo-img {
+        height: 55px;
+    }
+}
+
+/* Responsividade Mobile */
+@media (max-width: 480px) {
+    .header-container {
+        height: 56px;
+        padding: 0 12px;
+        position: relative;
+        justify-content: center;
+    }
+
+    .logo {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .hamburger {
+        position: absolute;
+        right: 12px;
+    }
+
+    .nav-desktop {
+        gap: 20px;
+    }
+
+    .nav-desktop ul {
+        gap: 20px;
+    }
+
+    .nav-desktop a {
+        font-size: 14px;
+    }
+
+    .hamburger span {
+        width: 22px;
+    }
+
+    .nav-mobile ul {
+        padding: 16px;
+    }
+
+    .nav-mobile a {
+        padding: 10px 0;
+    }
+
+    .logo-img {
+        height: 45px;
+    }
+}
